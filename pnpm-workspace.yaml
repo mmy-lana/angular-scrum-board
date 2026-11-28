@@ -1,10 +1,9 @@
 # pnpm 11 reads project settings from this file (the `pnpm` field in
 # package.json is no longer honoured).
 
-# `storeDir` is pinned so that dependency installs keep linking against the
-# shared pnpm store. Without it, pnpm defaults to a project-local `.pnpm-store`
-# and refuses to relink an existing node_modules tree.
-storeDir: /Users/hikari/Library/pnpm/store
+# `storeDir` is deliberately left unset: pnpm's default store is already the
+# shared per-user store on this machine, and a hard-coded absolute path breaks
+# CI runners (`EACCES: mkdir '/Users'`).
 
 # Native packages that legitimately need a postinstall step. pnpm blocks build
 # scripts by default and treats an unapproved one as a fatal install error.
