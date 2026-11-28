@@ -76,7 +76,7 @@ Navigation and issue triage can be performed entirely from the keyboard without 
 
 ### Prerequisites
 
-* Node.js (Active LTS version recommended)
+* Node.js `^22.22.3 || ^24.15.0 || >=26.0.0` (the Angular 22 engine range — see `engines` in `package.json`; `.nvmrc` pins 24)
 * `pnpm` (Corepack or standalone install)
 
 ### Setup Instructions

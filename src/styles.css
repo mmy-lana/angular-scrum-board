@@ -27,3 +27,17 @@ html, body {
   margin: 0;
   padding: 0;
 }
+
+/* Honors prefers-reduced-motion (A11Y-002): collapse CSS transitions and
+   animations app-wide. No @angular/animations triggers exist in the app, so
+   this CSS gate covers the full motion surface (dialogs, sheets, drag). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

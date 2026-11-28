@@ -167,11 +167,13 @@ const STORY_POINT_CHOICES: readonly number[] = [1, 2, 3, 5, 8, 13];
           label="Cancel"
           variant="secondary"
           buttonType="button"
+          [stretch]="true"
           (click)="closed.emit()"
         />
         <app-button
           label="Create issue"
           buttonType="button"
+          [stretch]="true"
           [loading]="isSaving()"
           [disabled]="title().trim().length === 0"
           (click)="submit()"

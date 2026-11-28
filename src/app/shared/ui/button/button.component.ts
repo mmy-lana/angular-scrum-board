@@ -80,6 +80,14 @@ export class ButtonComponent {
   readonly loading = input(false);
   /** Visually hides the label while keeping it available to screen readers. */
   readonly iconOnly = input(false);
+  /**
+   * Fills the parent's width.
+   *
+   * Intentional opt-in rather than a default: the primitive is used inline in
+   * toolbars, and a global `w-full` would stretch every one of them. Dialog
+   * action bars set it so stacked mobile rows are flush instead of ragged.
+   */
+  readonly stretch = input(false);
   /** When set, the button becomes a toggle and reports state changes. */
   readonly pressed = input<boolean | null>(null);
 
@@ -91,7 +99,9 @@ export class ButtonComponent {
       'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 ' +
       'disabled:cursor-not-allowed disabled:opacity-50';
 
-    return `${base} ${VARIANT_CLASSES[this.variant()]} ${SIZE_CLASSES[this.size()]}`;
+    const width = this.stretch() ? 'w-full' : '';
+
+    return `${base} ${VARIANT_CLASSES[this.variant()]} ${SIZE_CLASSES[this.size()]} ${width}`;
   });
 
   /** `null` keeps `aria-pressed` off the element for non-toggle buttons. */

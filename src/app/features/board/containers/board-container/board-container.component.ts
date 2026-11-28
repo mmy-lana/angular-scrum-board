@@ -16,7 +16,7 @@ import { BoardStateService } from '../../../../core/services/board-state.service
 import {
   KeyboardShortcutService,
   ShortcutAction,
-  priorityForDigit,
+  priorityForName,
   typeForLetter,
 } from '../../../../core/services/keyboard-shortcut.service';
 import { BoardFilterBarComponent } from '../../components/board-filter-bar/board-filter-bar.component';
@@ -339,8 +339,10 @@ export class BoardContainerComponent {
         // Priority and type shortcuts pre-seed the quick-create dialog. They
         // open it first so the shortcut is never a no-op from the board view.
         if (action.startsWith('set-priority-')) {
-          const digit = Number(action.slice('set-priority-'.length));
-          const priority = priorityForDigit(digit);
+          // Suffixes are priority names ('urgent'..'lowest'), matching the
+          // set-type-* contract — not digits (BUG-001 fix).
+          const name = action.slice('set-priority-'.length);
+          const priority = priorityForName(name);
           if (priority !== null) {
             this.seededPriority.set(priority);
             this.seededType.set(null);

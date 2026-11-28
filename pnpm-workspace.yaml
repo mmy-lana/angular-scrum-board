@@ -13,3 +13,16 @@ allowBuilds:
   esbuild: true
   lmdb: true
   msgpackr-extract: true
+
+minimumReleaseAgeExclude:
+  - '@angular-devkit/architect@0.2202.5'
+  - '@angular-devkit/core@22.2.5'
+  - '@angular/build@22.2.5'
+
+# Security overrides (SEC-001): force patched resolutions on vulnerable
+# transitive lines (zod via @angular/cdk > @angular/forms; source-map-js and
+# fast-uri in the tooling chains).
+overrides:
+  'zod@4': '>=4.6.6'
+  source-map-js: '>=1.2.2'
+  fast-uri: '>=3.1.9'

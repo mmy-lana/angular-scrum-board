@@ -39,9 +39,9 @@ export interface ColumnHeaderView {
         [class]="headerClasses()"
       >
         <div class="flex min-w-0 items-center gap-2">
-          <span class="truncate text-sm font-semibold text-slate-100">
+          <h2 class="truncate text-sm font-semibold text-slate-100">
             {{ column().title }}
-          </span>
+          </h2>
           <span class="shrink-0 text-xs text-slate-400" [attr.aria-label]="countLabel()">
             {{ header().wipLabel }}
           </span>

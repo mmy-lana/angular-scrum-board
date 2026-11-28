@@ -157,6 +157,11 @@ export function priorityForDigit(digit: number): IssuePriority | null {
   return [...ISSUE_PRIORITIES].reverse()[digit - 1] ?? null;
 }
 
+/** The priority a name shortcut suffix selects (e.g. 'medium'). */
+export function priorityForName(name: string): IssuePriority | null {
+  return ISSUE_PRIORITIES.find((priority) => priority === name) ?? null;
+}
+
 /** The type a letter shortcut selects. */
 export function typeForLetter(letter: string): IssueType | null {
   return ISSUE_TYPES.find((type) => type === letter) ?? null;

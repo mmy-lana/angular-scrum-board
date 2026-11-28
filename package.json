@@ -7,27 +7,33 @@
     "dev": "vite",
     "typecheck": "ngc -p tsconfig.app.json --noEmit",
     "build": "pnpm run typecheck && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run"
   },
   "dependencies": {
-    "@angular/animations": "latest",
-    "@angular/cdk": "latest",
-    "@angular/common": "latest",
-    "@angular/compiler": "latest",
-    "@angular/core": "latest",
-    "@angular/forms": "latest",
-    "@angular/platform-browser": "latest",
-    "@angular/router": "latest",
-    "dexie": "latest",
-    "rxjs": "latest"
+    "@angular/animations": "^22.2.3",
+    "@angular/cdk": "^22.2.4",
+    "@angular/common": "^22.2.3",
+    "@angular/compiler": "^22.2.3",
+    "@angular/core": "^22.2.3",
+    "@angular/platform-browser": "^22.2.3",
+    "@angular/router": "^22.2.3",
+    "dexie": "^4.4.6",
+    "rxjs": "^7.8.2"
   },
   "devDependencies": {
-    "@analogjs/vite-plugin-angular": "latest",
-    "@angular/build": "^22.2.0",
-    "@angular/compiler-cli": "latest",
-    "@tailwindcss/vite": "latest",
-    "tailwindcss": "latest",
+    "@analogjs/vite-plugin-angular": "^2.8.0",
+    "@angular/build": "^22.2.5",
+    "@angular/compiler-cli": "^22.2.3",
+    "@tailwindcss/vite": "^4.3.3",
+    "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3",
-    "vite": "latest"
+    "vite": "^8.3.3",
+    "vitest": "^4.1.12",
+    "jsdom": "^28.1.0"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
   }
 }

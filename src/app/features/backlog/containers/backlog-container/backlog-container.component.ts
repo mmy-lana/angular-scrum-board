@@ -110,14 +110,14 @@ const STATUS_ORDER: Readonly<Record<SprintStatus, number>> = {
       }
 
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <h2 class="text-sm font-semibold text-slate-100">
+        <h1 class="text-sm font-semibold text-slate-100">
           Backlog
           @if (board.activeFilterCount() > 0) {
             <span class="font-normal text-slate-400">
               · {{ board.filteredIssues().length }} of {{ board.issues().length }} shown
             </span>
           }
-        </h2>
+        </h1>
 
         <app-button label="New issue" size="sm" (click)="quickCreateOpen.set(true)" />
       </div>
@@ -204,11 +204,13 @@ const STATUS_ORDER: Readonly<Record<SprintStatus, number>> = {
             label="Cancel"
             variant="secondary"
             [disabled]="sprints.isMutating()"
+            [stretch]="true"
             (click)="completeCandidate.set(null)"
           />
           <app-button
             label="Complete sprint"
             variant="danger"
+            [stretch]="true"
             [loading]="sprints.isMutating()"
             (click)="completeSprint(sprint.id)"
           />

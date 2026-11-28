@@ -158,11 +158,24 @@ interface IssueDetailView extends Issue {
           <app-issue-activity-timeline [issueId]="current.id" />
         </div>
 
+        <!-- Destructive action on the far end of the bar, away from Close. -->
+        <ng-container modalFooterLeading>
+          <app-button
+            label="Delete issue"
+            variant="danger"
+            size="sm"
+            [stretch]="true"
+            [loading]="isDeleting()"
+            (click)="requestDelete()"
+          />
+        </ng-container>
+
         <ng-container modalFooter>
           <app-button
             label="Share via WhatsApp"
             variant="secondary"
             size="sm"
+            [stretch]="true"
             (click)="shareToWhatsApp()"
           />
 
@@ -170,20 +183,14 @@ interface IssueDetailView extends Issue {
             [label]="copyLabel()"
             variant="secondary"
             size="sm"
+            [stretch]="true"
             (click)="copySummary()"
           />
 
-          <app-button
-            label="Delete issue"
-            variant="danger"
-            size="sm"
-            [loading]="isDeleting()"
-            (click)="requestDelete()"
-          />
-
+          <!-- The default exit carries the primary weight; the utilities do not. -->
           <app-button
             label="Close"
-            variant="secondary"
+            [stretch]="true"
             (click)="closed.emit()"
           />
         </ng-container>
@@ -204,11 +211,13 @@ interface IssueDetailView extends Issue {
             <app-button
               label="Cancel"
               variant="secondary"
+              [stretch]="true"
               (click)="confirmingDelete.set(false)"
             />
             <app-button
               label="Delete permanently"
               variant="danger"
+              [stretch]="true"
               [loading]="isDeleting()"
               (click)="confirmDelete()"
             />

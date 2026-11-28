@@ -19,7 +19,7 @@ import { BacklogRowComponent } from '../backlog-row/backlog-row.component';
   imports: [BacklogRowComponent, BadgeComponent],
   template: `
     <section class="overflow-hidden rounded-xl border bg-slate-900" [class]="frameClasses()">
-      <h3>
+      <h2>
         <button
           type="button"
           class="flex w-full items-center gap-3 p-4 text-left hover:bg-slate-800
@@ -57,7 +57,7 @@ import { BacklogRowComponent } from '../backlog-row/backlog-row.component';
             <span class="block text-xs text-slate-400">{{ issues().length }} issues</span>
           </span>
         </button>
-      </h3>
+      </h2>
 
       <div
         class="h-1 w-full bg-slate-800"
